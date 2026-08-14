@@ -1,7 +1,9 @@
 package org.didiermej.logistic_fleet.drivers.domain.entity;
 
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.didiermej.logistic_fleet.drivers.domain.enums.DriverStatus;
 
 import java.time.LocalDate;
@@ -9,6 +11,8 @@ import java.util.List;
 
 @Data
 @Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Driver {
     private Integer idDriver;
     private Integer numIdentification;
