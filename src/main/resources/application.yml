@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: logistic_fleet
+  config:
+    import: "optional:classpath:application-local.yml"
+  jpa:
+    database: postgresql
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/logistics_fleet_db
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:your_password_here}
