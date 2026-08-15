@@ -17,7 +17,7 @@ public class GetCategoriesHandler implements RequestHandler<GetCategoriesRequest
     @Override
     public GetCategoriesResponse handle(GetCategoriesRequest request) {
         List<LicenseCategory> categories = licenseCategoryRepository.findAll();
-        
+
         return GetCategoriesResponse.builder()
                 .categories(categories)
                 .build();
