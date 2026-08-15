@@ -31,10 +31,10 @@ public class DriverJpaEntity {
     private String name;
 
     @Column(name = "lastname", nullable = false, length = 50)
-    private String lastname;
+    private String lastName;
 
     @Column(name = "second_lastname", length = 50)
-    private String secondLastname;
+    private String secondLastName;
 
     @Column(name = "contratation_date")
     private LocalDate contratationDate;
@@ -42,5 +42,5 @@ public class DriverJpaEntity {
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.NAMED_ENUM)
     @Column(name = "status", columnDefinition = "driver_status")
-    private DriverStatus status;
+    private DriverStatus driverStatus;
 }

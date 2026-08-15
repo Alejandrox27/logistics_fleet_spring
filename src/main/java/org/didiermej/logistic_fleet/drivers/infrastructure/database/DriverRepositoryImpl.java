@@ -4,7 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.drivers.domain.entity.Driver;
 import org.didiermej.logistic_fleet.drivers.domain.port.DriverRepository;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.entity.DriverJpaEntity;
-import org.didiermej.logistic_fleet.drivers.infrastructure.database.mapper.ProductEntityMapper;
+import org.didiermej.logistic_fleet.drivers.infrastructure.database.mapper.DriverEntityMapper;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.repository.DriverSpringDataRepository;
 import org.springframework.stereotype.Repository;
 
@@ -16,22 +16,22 @@ import java.util.Optional;
 public class DriverRepositoryImpl implements DriverRepository {
 
     private final DriverSpringDataRepository driverSpringDataRepository;
-    private final ProductEntityMapper productEntityMapper;
+    private final DriverEntityMapper driverEntityMapper;
 
     @Override
     public Driver save(Driver driver) {
-        DriverJpaEntity driverJpaEntity = productEntityMapper.mapToDriverJpaEntity(driver);
+        DriverJpaEntity driverJpaEntity = driverEntityMapper.mapToDriverJpaEntity(driver);
 
         DriverJpaEntity driverSaved = driverSpringDataRepository.save(driverJpaEntity);
 
-        return productEntityMapper.mapToDriver(driverSaved);
+        return driverEntityMapper.mapToDriver(driverSaved);
     }
 
     @Override
     public Optional<Driver> findById(Integer id) {
         Optional<DriverJpaEntity> driverJpaEntity = driverSpringDataRepository.findById(id);
 
-        return Optional.ofNullable(productEntityMapper.mapToDriver(driverJpaEntity.orElse(null)));
+        return Optional.ofNullable(driverEntityMapper.mapToDriver(driverJpaEntity.orElse(null)));
 
     }
 
@@ -40,7 +40,7 @@ public class DriverRepositoryImpl implements DriverRepository {
         List<DriverJpaEntity> driverJpaEntities = driverSpringDataRepository.findAll();
 
         return driverJpaEntities.stream()
-                .map(productEntityMapper::mapToDriver)
+                .map(driverEntityMapper::mapToDriver)
                 .toList();
 
     }
