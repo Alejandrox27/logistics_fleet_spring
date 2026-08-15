@@ -13,7 +13,15 @@ public class AddLicenseHandler implements RequestHandler<AddLicenseRequest, AddL
 
     @Override
     public AddLicenseResponse handle(AddLicenseRequest request) {
-        DriverLicense savedDriverLicense = driverLicenseRepository.save(request.getDriverLicense());
+        DriverLicense driverLicense = DriverLicense.builder()
+                .idDriver(request.getDriverId())
+                .idCategory(request.getCategoryId())
+                .description(request.getDescription())
+                .issueDate(request.getIssueDate())
+                .expiryDate(request.getExpiryDate())
+                .build();
+
+        DriverLicense savedDriverLicense = driverLicenseRepository.save(driverLicense);
 
         return AddLicenseResponse.builder()
                 .driverLicense(savedDriverLicense)

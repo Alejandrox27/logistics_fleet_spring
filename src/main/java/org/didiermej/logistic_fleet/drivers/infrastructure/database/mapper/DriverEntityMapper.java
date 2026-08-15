@@ -7,9 +7,8 @@ import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
 import org.mapstruct.ReportingPolicy;
 
-@Mapper(componentModel = MappingConstants.ComponentModel.SPRING, unmappedTargetPolicy = ReportingPolicy.ERROR)
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING, unmappedTargetPolicy = ReportingPolicy.ERROR, unmappedSourcePolicy = ReportingPolicy.IGNORE)
 public interface DriverEntityMapper {
-    @Mapping(target = "licenseList", ignore = true)
     DriverJpaEntity mapToDriverJpaEntity (Driver driver);
 
     @Mapping(target = "licenseList", ignore = true)
