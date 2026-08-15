@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RequestMapping("/v2/drivers")
+@RequestMapping("/api/v2/drivers")
 public interface DriverApi {
     @GetMapping
     ResponseEntity<List<DriverDto>> getAllDrivers();
@@ -26,7 +26,7 @@ public interface DriverApi {
 
     @GetMapping("/{id}/licenses")
     ResponseEntity<List<DriverLicenseDto>> getDriverLicenses(@PathVariable Integer id);
-    
+
     @PostMapping
     ResponseEntity<DriverDto> saveDriver(@RequestBody @Valid CreateDriverDto createDriverDto);
 

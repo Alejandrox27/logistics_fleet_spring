@@ -19,7 +19,7 @@ import org.mapstruct.ReportingPolicy;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, unmappedTargetPolicy = ReportingPolicy.ERROR)
 public interface DriverMapper {
-    CreateDriverRequest mapToCreateDriverRequest(CreateDriverDto createProductDto);
+    CreateDriverRequest mapToCreateDriverRequest(CreateDriverDto createDriverDto);
 
     UpdateDriverRequest mapToUpdateDriverRequest(UpdateDriverDto updateDriverDto);
 
