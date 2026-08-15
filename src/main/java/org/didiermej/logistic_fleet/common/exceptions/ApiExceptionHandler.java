@@ -1,0 +1,101 @@
+package org.didiermej.logistic_fleet.common.exceptions;
+
+import jakarta.servlet.http.HttpServletRequest;
+import org.didiermej.logistic_fleet.drivers.domain.exception.DriverNotFoundException;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@RestControllerAdvice
+public class ApiExceptionHandler {
+
+    // Jakarta validations (@Valid)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    @ResponseBody
+    public ErrorMessage badRequest (HttpServletRequest request, MethodArgumentNotValidException exception) {
+        Map<String, String> errors = new HashMap<>();
+        exception.getBindingResult().getFieldErrors().forEach(error ->
+                    errors.put(error.getField(), error.getDefaultMessage())
+        );
+
+        return new ErrorMessage(
+                "Validation failed for one or more fields",
+                exception.getClass().getSimpleName(),
+                request.getRequestURI(),
+                errors
+        );
+    }
+
+    // Not Found exception (404)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    @ExceptionHandler(DriverNotFoundException.class)
+    @ResponseBody
+    public ErrorMessage notFound (HttpServletRequest request, Exception exception) {
+
+        return new ErrorMessage(
+                exception.getMessage(),
+                exception.getClass().getSimpleName(),
+                request.getRequestURI()
+        );
+    }
+
+    // Database exceptions and triggers postgreSQL (409)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    @ResponseBody
+    public ErrorMessage handleDataIntegrityViolation (HttpServletRequest request, DataIntegrityViolationException exception) {
+        String rootMessage = exception.getRootCause() != null ? exception.getRootCause().getMessage() : exception.getMessage();
+
+        return new ErrorMessage(
+                "Database integrity violation: " + rootMessage,
+                exception.getClass().getSimpleName(),
+                request.getRequestURI()
+        );
+    }
+
+    // Logic validations / enterprise rules (400)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseBody
+    public ErrorMessage handleIllegalArgument (HttpServletRequest request, IllegalArgumentException exception) {
+        return new ErrorMessage(
+                exception.getMessage(),
+                exception.getClass().getSimpleName(),
+                request.getRequestURI()
+        );
+    }
+
+    // JSON malformed or invalid ENUMS (400)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ResponseBody
+    public ErrorMessage handleInvalidJson(HttpServletRequest request, HttpMessageNotReadableException exception) {
+        return new ErrorMessage(
+                "Malformed JSON request or invalid field format",
+                exception.getClass().getSimpleName(),
+                request.getRequestURI()
+        );
+    }
+
+    // Internal server error / Unexpected errors (500)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    @ExceptionHandler(Exception.class)
+    @ResponseBody
+    public ErrorMessage handleGenericException(HttpServletRequest request, Exception exception) {
+        return new ErrorMessage(
+                "An unexpected internal error occurred: " + exception.getMessage(),
+                exception.getClass().getSimpleName(),
+                request.getRequestURI()
+        );
+    }
+
+}
