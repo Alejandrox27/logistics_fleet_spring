@@ -6,8 +6,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.didiermej.logistic_fleet.drivers.domain.entity.Driver;
 
-import java.util.Optional;
-
 @Data
 @Builder
 @AllArgsConstructor

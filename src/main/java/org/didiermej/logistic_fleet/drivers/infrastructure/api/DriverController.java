@@ -107,7 +107,7 @@ public class DriverController implements DriverApi {
 
         URI location = URI.create("/v2/drivers/" + driverDto.getIdDriver());
 
-        return ResponseEntity.created(location).body(driverDto);
+        return ResponseEntity.ok(driverDto);
     }
 
     @Override

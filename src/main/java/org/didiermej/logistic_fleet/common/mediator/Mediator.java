@@ -21,7 +21,7 @@ public class Mediator {
         RequestHandler<T, R> handler = (RequestHandler<T, R>) requestHandlerMap.get(request.getClass());
 
         if (handler == null) {
-            throw new RuntimeException("No handler foundd for request type: " + request.getClass());
+            throw new RuntimeException("No handler found for request type: " + request.getClass());
         }
 
         return handler.handle(request);

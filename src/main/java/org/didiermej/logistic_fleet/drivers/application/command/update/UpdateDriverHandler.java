@@ -3,6 +3,7 @@ package org.didiermej.logistic_fleet.drivers.application.command.update;
 import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.common.mediator.RequestHandler;
 import org.didiermej.logistic_fleet.drivers.domain.entity.Driver;
+import org.didiermej.logistic_fleet.drivers.domain.exception.DriverNotFoundException;
 import org.didiermej.logistic_fleet.drivers.domain.port.DriverRepository;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +17,7 @@ public class UpdateDriverHandler implements RequestHandler<UpdateDriverRequest, 
     public UpdateDriverResponse handle(UpdateDriverRequest request) {
 
         Driver existingDriver = driverRepository.findById(request.getDriverId())
-                .orElseThrow(() -> new RuntimeException("The Driver with id "+ request.getDriverId() + " doesnt exists"));
+                .orElseThrow(() -> new DriverNotFoundException(request.getDriverId()));
 
         existingDriver.setNumIdentification(request.getNumIdentification());
         existingDriver.setName(request.getName());
