@@ -7,7 +7,6 @@ import lombok.NoArgsConstructor;
 import org.didiermej.logistic_fleet.common.mediator.Request;
 
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
 public class GetAllDriversRequest implements Request<GetAllDriversResponse> {
 }

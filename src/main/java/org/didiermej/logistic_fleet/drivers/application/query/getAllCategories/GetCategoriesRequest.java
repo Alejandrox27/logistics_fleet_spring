@@ -8,7 +8,6 @@ import org.didiermej.logistic_fleet.common.mediator.Request;
 
 @Data
 @Builder
-@AllArgsConstructor
 @NoArgsConstructor
 public class GetCategoriesRequest implements Request<GetCategoriesResponse> {
 }
