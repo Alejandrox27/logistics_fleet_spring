@@ -11,5 +11,5 @@ import org.didiermej.logistic_fleet.drivers.domain.entity.Driver;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CreateDriverResponse {
-    Driver driver;
+    private Driver driver;
 }

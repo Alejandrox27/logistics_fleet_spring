@@ -13,5 +13,5 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class GetAllDriversResponse {
-    List<Driver> drivers;
+    private List<Driver> drivers;
 }
