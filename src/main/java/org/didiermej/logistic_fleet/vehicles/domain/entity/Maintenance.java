@@ -15,8 +15,7 @@ import java.time.LocalDate;
 public class Maintenance {
     private Integer idMaintenance;
     private Integer idVehicle;
-    private BigDecimal cost;
+    private Double cost;
     private String description;
-    private LocalDate startDate;
-    private LocalDate endDate;
+    private LocalDate date;
 }

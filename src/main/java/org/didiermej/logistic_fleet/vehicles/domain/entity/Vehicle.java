@@ -20,5 +20,5 @@ public class Vehicle {
     private Integer mileage;
     private Integer axles;
     private FuelType fuelType;
-    private VehicleStatus vehicleStatus;
+    private VehicleStatus status;
 }
