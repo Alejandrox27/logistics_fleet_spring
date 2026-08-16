@@ -13,7 +13,7 @@ public class FinishMaintenanceHandler implements RequestHandler<FinishMaintenanc
 
     @Override
     public Void handle(FinishMaintenanceRequest request) {
-        // TODO: Implement finish maintenance logic using maintenanceRepository
+        maintenanceRepository.finishMaintenance(request.getVehicleId());
         return null;
     }
 

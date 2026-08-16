@@ -13,7 +13,7 @@ public class DeleteVehicleHandler implements RequestHandler<DeleteVehicleRequest
 
     @Override
     public Void handle(DeleteVehicleRequest request) {
-        // TODO: Implement delete vehicle logic using vehicleRepository
+        vehicleRepository.deleteById(request.getVehicleId());
         return null;
     }
 

@@ -2,8 +2,11 @@ package org.didiermej.logistic_fleet.vehicles.application.query.getMaintenancesF
 
 import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.common.mediator.RequestHandler;
+import org.didiermej.logistic_fleet.vehicles.domain.entity.Maintenance;
 import org.didiermej.logistic_fleet.vehicles.domain.port.MaintenanceRepository;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -13,8 +16,11 @@ public class GetMaintenancesHandler implements RequestHandler<GetMaintenancesReq
 
     @Override
     public GetMaintenancesResponse handle(GetMaintenancesRequest request) {
-        // TODO: Implement get maintenances by vehicle id using maintenanceRepository
-        return null;
+        List<Maintenance> maintenanceList = maintenanceRepository.findByVehicleId(request.getVehicleId());
+
+        return GetMaintenancesResponse.builder()
+                .maintenances(maintenanceList)
+                .build();
     }
 
     @Override

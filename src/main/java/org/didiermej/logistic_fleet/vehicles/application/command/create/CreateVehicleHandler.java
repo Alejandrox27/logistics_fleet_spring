@@ -2,6 +2,7 @@ package org.didiermej.logistic_fleet.vehicles.application.command.create;
 
 import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.common.mediator.RequestHandler;
+import org.didiermej.logistic_fleet.vehicles.domain.entity.Vehicle;
 import org.didiermej.logistic_fleet.vehicles.domain.port.VehicleRepository;
 import org.springframework.stereotype.Service;
 
@@ -13,8 +14,22 @@ public class CreateVehicleHandler implements RequestHandler<CreateVehicleRequest
 
     @Override
     public CreateVehicleResponse handle(CreateVehicleRequest request) {
-        // TODO: Implement logic to create a vehicle using vehicleRepository
-        return null;
+        Vehicle vehicle = Vehicle.builder()
+                .numberPlate(request.getNumberPlate())
+                .brand(request.getBrand())
+                .model(request.getModel())
+                .loadCapacity(request.getLoadCapacity())
+                .mileage(request.getMileage())
+                .axles(request.getAxles())
+                .fuelType(request.getFuelType())
+                .status(request.getStatus())
+                .build();
+
+        Vehicle savedVehicle =vehicleRepository.save(vehicle);
+
+        return CreateVehicleResponse.builder()
+                .vehicle(savedVehicle)
+                .build();
     }
 
     @Override

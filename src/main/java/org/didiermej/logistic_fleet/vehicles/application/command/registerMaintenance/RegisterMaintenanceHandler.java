@@ -13,7 +13,7 @@ public class RegisterMaintenanceHandler implements RequestHandler<RegisterMainte
 
     @Override
     public Void handle(RegisterMaintenanceRequest request) {
-        // TODO: Implement register maintenance logic using maintenanceRepository
+        maintenanceRepository.registerMaintenance(request.getVehicleId(), request.getCost(), request.getDescription());
         return null;
     }
 

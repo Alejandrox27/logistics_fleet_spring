@@ -2,6 +2,8 @@ package org.didiermej.logistic_fleet.vehicles.application.query.getByPlate;
 
 import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.common.mediator.RequestHandler;
+import org.didiermej.logistic_fleet.vehicles.domain.entity.Vehicle;
+import org.didiermej.logistic_fleet.vehicles.domain.exception.VehicleNotFoundException;
 import org.didiermej.logistic_fleet.vehicles.domain.port.VehicleRepository;
 import org.springframework.stereotype.Service;
 
@@ -13,8 +15,12 @@ public class GetVehicleByPlateHandler implements RequestHandler<GetVehicleByPlat
 
     @Override
     public GetVehicleByPlateResponse handle(GetVehicleByPlateRequest request) {
-        // TODO: Implement get vehicle by plate logic using vehicleRepository
-        return null;
+        Vehicle vehicle = vehicleRepository.findByNumberPlate(request.getNumberPlate())
+                .orElseThrow(() -> new VehicleNotFoundException(-1));
+
+        return GetVehicleByPlateResponse.builder()
+                .vehicle(vehicle)
+                .build();
     }
 
     @Override

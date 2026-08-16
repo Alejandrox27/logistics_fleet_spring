@@ -2,6 +2,8 @@ package org.didiermej.logistic_fleet.vehicles.application.query.getById;
 
 import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.common.mediator.RequestHandler;
+import org.didiermej.logistic_fleet.vehicles.domain.entity.Vehicle;
+import org.didiermej.logistic_fleet.vehicles.domain.exception.VehicleNotFoundException;
 import org.didiermej.logistic_fleet.vehicles.domain.port.VehicleRepository;
 import org.springframework.stereotype.Service;
 
@@ -13,8 +15,12 @@ public class GetVehicleByIdHandler implements RequestHandler<GetVehicleByIdReque
 
     @Override
     public GetVehicleByIdResponse handle(GetVehicleByIdRequest request) {
-        // TODO: Implement get vehicle by id logic using vehicleRepository
-        return null;
+        Vehicle vehicle = vehicleRepository.findById(request.getVehicleId())
+                .orElseThrow(() -> new VehicleNotFoundException(request.getVehicleId()));
+
+        return GetVehicleByIdResponse.builder()
+                .vehicle(vehicle)
+                .build();
     }
 
     @Override
