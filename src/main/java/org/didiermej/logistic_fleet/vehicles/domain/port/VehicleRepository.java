@@ -10,5 +10,5 @@ public interface VehicleRepository {
     Optional<Vehicle> findById(Integer id);
     List<Vehicle> findAll();
     void deleteById(Integer id);
-    Vehicle findByNumberPlate(String numberPlate);
+    Optional<Vehicle> findByNumberPlate(String numberPlate);
 }
