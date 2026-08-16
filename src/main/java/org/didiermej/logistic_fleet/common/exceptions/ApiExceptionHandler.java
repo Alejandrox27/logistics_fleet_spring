@@ -2,6 +2,7 @@ package org.didiermej.logistic_fleet.common.exceptions;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.didiermej.logistic_fleet.drivers.domain.exception.DriverNotFoundException;
+import org.didiermej.logistic_fleet.vehicles.domain.exception.VehicleNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -37,10 +38,12 @@ public class ApiExceptionHandler {
 
     // Not Found exception (404)
     @ResponseStatus(HttpStatus.NOT_FOUND)
-    @ExceptionHandler(DriverNotFoundException.class)
+    @ExceptionHandler({
+            DriverNotFoundException.class,
+            VehicleNotFoundException.class
+    })
     @ResponseBody
-    public ErrorMessage notFound (HttpServletRequest request, Exception exception) {
-
+    public ErrorMessage handleNotFound(HttpServletRequest request, Exception exception) {
         return new ErrorMessage(
                 exception.getMessage(),
                 exception.getClass().getSimpleName(),
