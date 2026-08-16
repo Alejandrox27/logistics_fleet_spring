@@ -16,7 +16,7 @@ public class GetVehicleByPlateHandler implements RequestHandler<GetVehicleByPlat
     @Override
     public GetVehicleByPlateResponse handle(GetVehicleByPlateRequest request) {
         Vehicle vehicle = vehicleRepository.findByNumberPlate(request.getNumberPlate())
-                .orElseThrow(() -> new VehicleNotFoundException(-1));
+                .orElseThrow(() -> new VehicleNotFoundException(request.getNumberPlate()));
 
         return GetVehicleByPlateResponse.builder()
                 .vehicle(vehicle)
