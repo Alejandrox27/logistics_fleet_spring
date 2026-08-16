@@ -13,7 +13,7 @@ import org.didiermej.logistic_fleet.vehicles.domain.enums.VehicleStatus;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UpdateVehicleRequest implements Request<UpdateVehicleResponse> {
-    private Integer vehicleId;
+    private Integer idVehicle;
     private String numberPlate;
     private String brand;
     private Short model;

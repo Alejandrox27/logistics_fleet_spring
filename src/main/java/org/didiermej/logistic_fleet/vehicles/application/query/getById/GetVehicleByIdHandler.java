@@ -15,8 +15,7 @@ public class GetVehicleByIdHandler implements RequestHandler<GetVehicleByIdReque
 
     @Override
     public GetVehicleByIdResponse handle(GetVehicleByIdRequest request) {
-        Vehicle vehicle = vehicleRepository.findById(request.getVehicleId())
-                .orElseThrow(() -> new VehicleNotFoundException(request.getVehicleId()));
+        Vehicle vehicle = vehicleRepository.findById(request.getVehicleId());
 
         return GetVehicleByIdResponse.builder()
                 .vehicle(vehicle)

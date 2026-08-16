@@ -15,8 +15,7 @@ public class UpdateVehicleHandler implements RequestHandler<UpdateVehicleRequest
 
     @Override
     public UpdateVehicleResponse handle(UpdateVehicleRequest request) {
-        Vehicle vehicle = vehicleRepository.findById(request.getVehicleId())
-                .orElseThrow(() -> new VehicleNotFoundException(request.getVehicleId()));
+        Vehicle vehicle = vehicleRepository.findById(request.getIdVehicle());
 
         vehicle.setNumberPlate(request.getNumberPlate());
         vehicle.setBrand(request.getBrand());

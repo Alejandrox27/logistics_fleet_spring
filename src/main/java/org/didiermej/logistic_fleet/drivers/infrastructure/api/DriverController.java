@@ -92,7 +92,7 @@ public class DriverController implements DriverApi {
 
         DriverDto driverDto = mapper.mapToDriverDto(response.getDriver());
 
-        URI location = URI.create("/v2/drivers/" + driverDto.getIdDriver());
+        URI location = URI.create("/api/v2/drivers/" + driverDto.getIdDriver());
 
         return ResponseEntity.created(location).body(driverDto);
     }
@@ -104,8 +104,6 @@ public class DriverController implements DriverApi {
         UpdateDriverResponse response = mediator.dispatch(request);
 
         DriverDto driverDto = mapper.mapToDriverDto(response.getDriver());
-
-        URI location = URI.create("/v2/drivers/" + driverDto.getIdDriver());
 
         return ResponseEntity.ok(driverDto);
     }

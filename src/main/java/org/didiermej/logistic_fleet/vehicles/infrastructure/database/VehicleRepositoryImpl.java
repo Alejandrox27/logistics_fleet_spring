@@ -2,6 +2,8 @@ package org.didiermej.logistic_fleet.vehicles.infrastructure.database;
 
 import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.vehicles.domain.entity.Vehicle;
+import org.didiermej.logistic_fleet.vehicles.domain.enums.VehicleStatus;
+import org.didiermej.logistic_fleet.vehicles.domain.exception.VehicleNotFoundException;
 import org.didiermej.logistic_fleet.vehicles.domain.port.VehicleRepository;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.entity.VehicleJpaEntity;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.mapper.VehicleEntityMapper;
@@ -28,10 +30,11 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     }
 
     @Override
-    public Optional<Vehicle> findById(Integer id) {
-        Optional<VehicleJpaEntity> vehicleJpaEntity = vehicleSpringDataRepository.findById(id);
+    public Vehicle findById(Integer id) {
+        VehicleJpaEntity vehicleJpaEntity = vehicleSpringDataRepository.findById(id)
+                .orElseThrow(() -> new VehicleNotFoundException(id));
 
-        return Optional.ofNullable(vehicleEntityMapper.mapToVehicle(vehicleJpaEntity.orElse(null)));
+        return vehicleEntityMapper.mapToVehicle(vehicleJpaEntity);
     }
 
     @Override
@@ -51,5 +54,17 @@ public class VehicleRepositoryImpl implements VehicleRepository {
         Optional<VehicleJpaEntity> vehicleJpaEntity = vehicleSpringDataRepository.findByNumberPlate(numberPlate);
 
         return Optional.ofNullable(vehicleEntityMapper.mapToVehicle(vehicleJpaEntity.orElse(null)));
+    }
+
+    @Override
+    public Vehicle changeStatus(Integer vehicleId, VehicleStatus status) {
+        VehicleJpaEntity vehicleJpaEntity = vehicleSpringDataRepository.findById(vehicleId)
+                .orElseThrow(() -> new VehicleNotFoundException(vehicleId));
+
+        vehicleJpaEntity.setStatus(status);
+
+        VehicleJpaEntity savedVehicle = vehicleSpringDataRepository.save(vehicleJpaEntity);
+
+        return vehicleEntityMapper.mapToVehicle(savedVehicle);
     }
 }
