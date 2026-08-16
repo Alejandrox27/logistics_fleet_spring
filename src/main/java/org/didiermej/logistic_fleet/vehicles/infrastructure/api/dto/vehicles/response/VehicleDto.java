@@ -1,4 +1,4 @@
-package org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.response;
+package org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.vehicles.response;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

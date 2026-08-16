@@ -2,9 +2,9 @@ package org.didiermej.logistic_fleet.vehicles.infrastructure.api;
 
 import jakarta.validation.Valid;
 import org.didiermej.logistic_fleet.vehicles.domain.enums.VehicleStatus;
-import org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.request.CreateVehicleDto;
-import org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.request.UpdateVehicleDto;
-import org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.response.VehicleDto;
+import org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.vehicles.request.CreateVehicleDto;
+import org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.vehicles.request.UpdateVehicleDto;
+import org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.vehicles.response.VehicleDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

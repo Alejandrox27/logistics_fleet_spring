@@ -1,4 +1,4 @@
-package org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.request;
+package org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.vehicles.request;
 
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
