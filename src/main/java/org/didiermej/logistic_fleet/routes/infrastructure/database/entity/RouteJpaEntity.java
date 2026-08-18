@@ -1,7 +1,10 @@
 package org.didiermej.logistic_fleet.routes.infrastructure.database.entity;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.entity.DriverJpaEntity;
 import org.didiermej.logistic_fleet.routes.domain.enums.RouteStatus;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.entity.VehicleJpaEntity;
@@ -11,6 +14,9 @@ import org.hibernate.type.SqlTypes;
 import java.time.LocalDate;
 
 @Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 @Entity
 @Table(name = "routes")
 public class RouteJpaEntity {

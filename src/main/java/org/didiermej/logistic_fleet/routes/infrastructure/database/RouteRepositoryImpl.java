@@ -1,7 +1,7 @@
 package org.didiermej.logistic_fleet.routes.infrastructure.database;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.transaction.annotation.Transactional;
 import org.didiermej.logistic_fleet.routes.domain.entity.Route;
 import org.didiermej.logistic_fleet.routes.domain.port.RouteRepository;
 import org.didiermej.logistic_fleet.routes.infrastructure.database.entity.RouteJpaEntity;
@@ -25,12 +25,14 @@ public class RouteRepositoryImpl implements RouteRepository {
         return routeEntityMapper.mapToRoute(updated);
     }
     @Override
+    @Transactional
     public List<Route> findAll() {
         return routeSpringDataRepository.findAll().stream()
                 .map(routeEntityMapper::mapToRoute)
                 .toList();
     }
     @Override
+    @Transactional
     public Optional<Route> findById(Integer id) {
         return routeSpringDataRepository.findById(id)
                 .map(routeEntityMapper::mapToRoute);
@@ -39,6 +41,7 @@ public class RouteRepositoryImpl implements RouteRepository {
     public void deleteById(Integer id) {
         routeSpringDataRepository.deleteById(id);
     }
+
     @Override
     @Transactional
     public void createRoute(String origin, String destination, Integer idVehicle, Integer idDriver, LocalDate travelDate, Double distance) {

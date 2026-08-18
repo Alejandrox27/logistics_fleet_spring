@@ -1,5 +1,6 @@
 package org.didiermej.logistic_fleet.routes.infrastructure.api;
 
+import jakarta.validation.Valid;
 import org.didiermej.logistic_fleet.routes.infrastructure.api.dto.request.CompleteRouteDto;
 import org.didiermej.logistic_fleet.routes.infrastructure.api.dto.request.CreateRouteDto;
 import org.didiermej.logistic_fleet.routes.infrastructure.api.dto.request.UpdateRouteDto;
@@ -18,13 +19,13 @@ public interface RouteApi {
     ResponseEntity<RouteDto> getRouteById(@PathVariable("id") Integer id);
 
     @PostMapping
-    ResponseEntity<Void> createRoute (@RequestBody CreateRouteDto createRouteDto);
+    ResponseEntity<Void> createRoute (@RequestBody @Valid CreateRouteDto createRouteDto);
 
     @PutMapping
-    ResponseEntity<RouteDto> updateRoute (@RequestBody UpdateRouteDto updateRouteDto);
+    ResponseEntity<RouteDto> updateRoute (@RequestBody @Valid UpdateRouteDto updateRouteDto);
 
     @PatchMapping("/finish")
-    ResponseEntity<Void> completeRoute (@RequestBody CompleteRouteDto completeRouteDto);
+    ResponseEntity<Void> completeRoute (@RequestBody @Valid CompleteRouteDto completeRouteDto);
 
     @DeleteMapping("/{id}")
     ResponseEntity<Void> deleteRoute (@PathVariable("id") Integer id);
