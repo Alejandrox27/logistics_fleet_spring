@@ -16,8 +16,8 @@ public class DriverLicense {
     private LocalDate issueDate;
     private LocalDate expiryDate;
     private String description;
-    private Integer idCategory;
-    private Integer idDriver;
+    private LicenseCategory category;
+    private Driver driver;
 
     public boolean isExpired () {
         return expiryDate != null && expiryDate.isBefore(LocalDate.now());

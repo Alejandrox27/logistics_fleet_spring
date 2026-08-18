@@ -13,8 +13,8 @@ import java.time.LocalDate;
 @AllArgsConstructor
 public class DriverLicenseDto {
     private Integer idLicense;
-    private Integer idDriver;
-    private Integer idCategory;
+    private DriverDto driver;
+    private LicenseCategoryDto category;
     private String description;
     private LocalDate issueDate;
     private LocalDate expiryDate;

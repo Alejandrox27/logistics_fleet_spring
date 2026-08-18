@@ -2,6 +2,7 @@ package org.didiermej.logistic_fleet.common.exceptions;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.didiermej.logistic_fleet.drivers.domain.exception.DriverNotFoundException;
+import org.didiermej.logistic_fleet.drivers.domain.exception.LicenseCategoryNotFoundException;
 import org.didiermej.logistic_fleet.routes.domain.exception.RouteNotFoundException;
 import org.didiermej.logistic_fleet.vehicles.domain.exception.VehicleNotFoundException;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -42,7 +43,8 @@ public class ApiExceptionHandler {
     @ExceptionHandler({
             DriverNotFoundException.class,
             VehicleNotFoundException.class,
-            RouteNotFoundException.class
+            RouteNotFoundException.class,
+            LicenseCategoryNotFoundException.class
     })
     @ResponseBody
     public ErrorMessage handleNotFound(HttpServletRequest request, Exception exception) {

@@ -3,6 +3,7 @@ package org.didiermej.logistic_fleet.drivers.application.command.update;
 import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.common.mediator.RequestHandler;
 import org.didiermej.logistic_fleet.drivers.domain.entity.Driver;
+import org.didiermej.logistic_fleet.drivers.domain.entity.LicenseCategory;
 import org.didiermej.logistic_fleet.drivers.domain.exception.DriverNotFoundException;
 import org.didiermej.logistic_fleet.drivers.domain.port.DriverRepository;
 import org.springframework.stereotype.Service;
