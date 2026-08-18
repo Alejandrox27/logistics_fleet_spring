@@ -3,6 +3,7 @@ package org.didiermej.logistic_fleet.vehicles.infrastructure.database.mapper;
 import org.didiermej.logistic_fleet.vehicles.domain.entity.MonthlyMaintenanceCost;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.entity.MonthlyMaintenanceCostJpaEntity;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
 import org.mapstruct.ReportingPolicy;
 
