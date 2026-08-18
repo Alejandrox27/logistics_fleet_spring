@@ -14,11 +14,7 @@ import org.mapstruct.ReportingPolicy;
 )
 public interface DriverLicenseEntityMapper {
 
-    @Mapping(target = "category.idCategory", source = "idCategory")
-    @Mapping(target = "driver.idDriver", source = "idDriver")
     DriverLicenseJpaEntity mapToDriverLicenseJpaEntity (DriverLicense driverLicense);
 
-    @Mapping(target = "idCategory", source = "category.idCategory")
-    @Mapping(target = "idDriver", source = "driver.idDriver")
     DriverLicense mapToDriverLicense (DriverLicenseJpaEntity driverLicenseJpaEntity);
 }
