@@ -4,7 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.didiermej.logistic_fleet.drivers.infrastructure.api.dto.response.DriverDto;
 import org.didiermej.logistic_fleet.routes.domain.enums.RouteStatus;
+import org.didiermej.logistic_fleet.vehicles.infrastructure.api.dto.vehicles.response.VehicleDto;
 
 import java.time.LocalDate;
 
@@ -20,6 +22,6 @@ public class RouteDto {
     private Double fuelConsumed;
     private LocalDate travelDate;
     private RouteStatus routeStatus;
-    private Integer idVehicle;
-    private Integer idDriver;
+    private VehicleDto vehicle;
+    private DriverDto driver;
 }

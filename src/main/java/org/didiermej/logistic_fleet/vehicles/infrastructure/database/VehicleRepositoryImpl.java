@@ -30,11 +30,11 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     }
 
     @Override
-    public Vehicle findById(Integer id) {
+    public Optional<Vehicle> findById(Integer id) {
         VehicleJpaEntity vehicleJpaEntity = vehicleSpringDataRepository.findById(id)
                 .orElseThrow(() -> new VehicleNotFoundException(id));
 
-        return vehicleEntityMapper.mapToVehicle(vehicleJpaEntity);
+        return Optional.ofNullable(vehicleEntityMapper.mapToVehicle(vehicleJpaEntity));
     }
 
     @Override

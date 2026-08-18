@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface VehicleRepository {
     Vehicle save(Vehicle vehicle);
-    Vehicle findById(Integer id);
+    Optional<Vehicle> findById(Integer id);
     List<Vehicle> findAll();
     void deleteById(Integer id);
     Optional<Vehicle> findByNumberPlate(String numberPlate);
