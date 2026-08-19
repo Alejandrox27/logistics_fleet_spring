@@ -13,6 +13,8 @@ spring:
     url: jdbc:postgresql://localhost:5432/logistics_fleet_db
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:your_password_here}
+  cache:
+    type: simple
 
 logging:
   pattern:

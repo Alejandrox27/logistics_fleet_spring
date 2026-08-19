@@ -6,6 +6,7 @@ import org.didiermej.logistic_fleet.drivers.domain.port.LicenseCategoryRepositor
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.entity.LicenseCategoryJpaEntity;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.mapper.LicenseCategoryEntityMapper;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.repository.LicenseCategorySpringDataRepository;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -17,6 +18,7 @@ public class LicenseCategoryRepositoryImpl implements LicenseCategoryRepository 
     private final LicenseCategorySpringDataRepository licenseCategorySpringDataRepository;
     private final LicenseCategoryEntityMapper licenseCategoryEntityMapper;
 
+    @Cacheable(value = "drivers", key = "'all'")
     @Override
     public List<LicenseCategory> findAll() {
         List<LicenseCategoryJpaEntity> categories = licenseCategorySpringDataRepository.findAll();
@@ -26,6 +28,7 @@ public class LicenseCategoryRepositoryImpl implements LicenseCategoryRepository 
                 .toList();
     }
 
+    @Cacheable(value = "drivers", key = "#id", unless = "#result == null || !#result.isPresent()")
     @Override
     public Optional<LicenseCategory> findById(Integer id) {
         Optional<LicenseCategoryJpaEntity> licenseCategoryJpaEntity = licenseCategorySpringDataRepository.findById(id);

@@ -6,6 +6,8 @@ import org.didiermej.logistic_fleet.drivers.domain.port.DriverLicenseRepository;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.entity.DriverLicenseJpaEntity;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.mapper.DriverLicenseEntityMapper;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.repository.DriverLicenseSpringDataRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -17,6 +19,7 @@ public class DriverLicenseRepositoryImpl implements DriverLicenseRepository {
 
     private final DriverLicenseEntityMapper driverLicenseEntityMapper;
 
+    @CacheEvict(value = "drivers", allEntries = true)
     @Override
     public DriverLicense save(DriverLicense driverLicense) {
         DriverLicenseJpaEntity driverLicenseJpaEntity = driverLicenseEntityMapper.mapToDriverLicenseJpaEntity(driverLicense);
@@ -27,6 +30,7 @@ public class DriverLicenseRepositoryImpl implements DriverLicenseRepository {
     }
 
     @Override
+    @Cacheable(value = "drivers", key = "'all'")
     public List<DriverLicense> findByDriverId(Integer driverId) {
         List<DriverLicenseJpaEntity> licenses = driverLicenseSpringDataRepository.findByDriverIdDriver(driverId);
 

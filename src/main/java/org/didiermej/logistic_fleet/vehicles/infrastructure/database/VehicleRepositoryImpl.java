@@ -8,6 +8,8 @@ import org.didiermej.logistic_fleet.vehicles.domain.port.VehicleRepository;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.entity.VehicleJpaEntity;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.mapper.VehicleEntityMapper;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.repository.VehicleSpringDataRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -17,54 +19,51 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class VehicleRepositoryImpl implements VehicleRepository {
     private final VehicleSpringDataRepository vehicleSpringDataRepository;
-
     private final VehicleEntityMapper vehicleEntityMapper;
 
+    @CacheEvict(value = "vehicles", allEntries = true)
     @Override
     public Vehicle save(Vehicle vehicle) {
         VehicleJpaEntity vehicleJpaEntity = vehicleEntityMapper.mapToVehicleJpaEntity(vehicle);
-
         VehicleJpaEntity savedVehicle = vehicleSpringDataRepository.save(vehicleJpaEntity);
-
         return vehicleEntityMapper.mapToVehicle(savedVehicle);
     }
 
+    @Cacheable(value = "vehicles", key = "#id", unless = "#result == null || !#result.isPresent()")
     @Override
     public Optional<Vehicle> findById(Integer id) {
         VehicleJpaEntity vehicleJpaEntity = vehicleSpringDataRepository.findById(id)
                 .orElseThrow(() -> new VehicleNotFoundException(id));
-
-        return Optional.ofNullable(vehicleEntityMapper.mapToVehicle(vehicleJpaEntity));
+        return Optional.of(vehicleEntityMapper.mapToVehicle(vehicleJpaEntity));
     }
 
+    @Cacheable(value = "vehicles", key = "'all'")
     @Override
     public List<Vehicle> findAll() {
         List<VehicleJpaEntity> vehicleJpaEntityList = vehicleSpringDataRepository.findAll();
-
         return vehicleJpaEntityList.stream().map(vehicleEntityMapper::mapToVehicle).toList();
     }
 
+    @CacheEvict(value = "vehicles", allEntries = true)
     @Override
     public void deleteById(Integer id) {
         vehicleSpringDataRepository.deleteById(id);
     }
 
+    @Cacheable(value = "vehicles", key = "#numberPlate", unless = "#result == null || !#result.isPresent()")
     @Override
     public Optional<Vehicle> findByNumberPlate(String numberPlate) {
         Optional<VehicleJpaEntity> vehicleJpaEntity = vehicleSpringDataRepository.findByNumberPlate(numberPlate);
-
         return Optional.ofNullable(vehicleEntityMapper.mapToVehicle(vehicleJpaEntity.orElse(null)));
     }
 
+    @CacheEvict(value = "vehicles", allEntries = true)
     @Override
     public Vehicle changeStatus(Integer vehicleId, VehicleStatus status) {
         VehicleJpaEntity vehicleJpaEntity = vehicleSpringDataRepository.findById(vehicleId)
                 .orElseThrow(() -> new VehicleNotFoundException(vehicleId));
-
         vehicleJpaEntity.setStatus(status);
-
         VehicleJpaEntity savedVehicle = vehicleSpringDataRepository.save(vehicleJpaEntity);
-
         return vehicleEntityMapper.mapToVehicle(savedVehicle);
     }
 }

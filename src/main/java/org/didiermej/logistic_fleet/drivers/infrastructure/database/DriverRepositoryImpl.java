@@ -6,6 +6,9 @@ import org.didiermej.logistic_fleet.drivers.domain.port.DriverRepository;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.entity.DriverJpaEntity;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.mapper.DriverEntityMapper;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.repository.DriverSpringDataRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -18,6 +21,7 @@ public class DriverRepositoryImpl implements DriverRepository {
     private final DriverSpringDataRepository driverSpringDataRepository;
     private final DriverEntityMapper driverEntityMapper;
 
+    @CacheEvict(value = "drivers", allEntries = true)
     @Override
     public Driver save(Driver driver) {
         DriverJpaEntity driverJpaEntity = driverEntityMapper.mapToDriverJpaEntity(driver);
@@ -27,6 +31,7 @@ public class DriverRepositoryImpl implements DriverRepository {
         return driverEntityMapper.mapToDriver(driverSaved);
     }
 
+    @Cacheable(value = "drivers", key = "#id")
     @Override
     public Optional<Driver> findById(Integer id) {
         Optional<DriverJpaEntity> driverJpaEntity = driverSpringDataRepository.findById(id);
@@ -35,6 +40,7 @@ public class DriverRepositoryImpl implements DriverRepository {
 
     }
 
+    @Cacheable(value = "drivers", key = "'all'")
     @Override
     public List<Driver> findAll() {
         List<DriverJpaEntity> driverJpaEntities = driverSpringDataRepository.findAll();
@@ -45,6 +51,10 @@ public class DriverRepositoryImpl implements DriverRepository {
 
     }
 
+    @Caching(evict = {
+            @CacheEvict(value = "drivers", key = "#id"),
+            @CacheEvict(value = "drivers", key = "'all'")
+    })
     @Override
     public void deleteById(Integer id) {
         driverSpringDataRepository.deleteById(id);

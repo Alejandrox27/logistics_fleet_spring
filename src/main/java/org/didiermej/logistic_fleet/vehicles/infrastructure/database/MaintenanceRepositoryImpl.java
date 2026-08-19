@@ -11,6 +11,9 @@ import org.didiermej.logistic_fleet.vehicles.infrastructure.database.mapper.Main
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.mapper.MonthlyMaintenanceCostEntityMapper;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.repository.MaintenanceSpringDataRepository;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.repository.MonthlyMaintenanceCostJpaRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -24,41 +27,53 @@ public class MaintenanceRepositoryImpl implements MaintenanceRepository {
     private final MaintenanceEntityMapper maintenanceEntityMapper;
     private final MonthlyMaintenanceCostEntityMapper monthlyMaintenanceCostEntityMapper;
 
+    @Cacheable(value = "maintenances", key = "#vehicleId")
     @Override
     public List<Maintenance> findByVehicleId(Integer vehicleId) {
         List<MaintenanceJpaEntity> maintenanceJpaEntityList = maintenanceSpringDataRepository.findByVehicleIdVehicle(vehicleId);
-
         return maintenanceJpaEntityList.stream().map(maintenanceEntityMapper::mapToMaintenance).toList();
     }
 
+    @Cacheable(value = "maintenance-by-id", key = "#maintenanceId", unless = "#result == null || !#result.isPresent()")
     @Override
     public Optional<Maintenance> findById(Integer maintenanceId) {
         Optional<MaintenanceJpaEntity> maintenanceJpaEntity = maintenanceSpringDataRepository.findById(maintenanceId);
-
         return Optional.ofNullable(maintenanceEntityMapper.mapToMaintenance(maintenanceJpaEntity.orElse(null)));
     }
 
+    @Caching(evict = {
+            @CacheEvict(value = "maintenances", allEntries = true),
+            @CacheEvict(value = "maintenance-by-id", allEntries = true)
+    })
     @Transactional
     @Override
     public void registerMaintenance(Integer idVehicle, Double cost, String description) {
-         maintenanceSpringDataRepository.registerMaintenance(idVehicle, cost, description);
+        maintenanceSpringDataRepository.registerMaintenance(idVehicle, cost, description);
     }
 
+    @Caching(evict = {
+            @CacheEvict(value = "maintenances", allEntries = true),
+            @CacheEvict(value = "maintenance-by-id", allEntries = true)
+    })
     @Transactional
     @Override
     public void finishMaintenance(Integer idVehicle) {
         maintenanceSpringDataRepository.finishMaintenance(idVehicle);
     }
 
+    @Caching(evict = {
+            @CacheEvict(value = "maintenances", allEntries = true),
+            @CacheEvict(value = "maintenance-by-id", allEntries = true)
+    })
     @Override
     public void deleteMaintenanceById(Integer idMaintenance) {
         maintenanceSpringDataRepository.deleteById(idMaintenance);
     }
 
+    @Cacheable(value = "monthly-maintenance-cost", key = "'all'")
     @Override
     public List<MonthlyMaintenanceCost> getMonthlyMaintenanceCost() {
         List<MonthlyMaintenanceCostJpaEntity> monthlyMaintenanceCostJpaEntityList = monthlyMaintenanceCostJpaRepository.findAll();
-
         return monthlyMaintenanceCostJpaEntityList.stream().map(monthlyMaintenanceCostEntityMapper::mapToMonthlyMaintenanceCost).toList();
     }
 }
