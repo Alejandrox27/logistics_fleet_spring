@@ -1,5 +1,6 @@
 package org.didiermej.logistic_fleet.common.mediator;
 
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 
@@ -8,27 +9,31 @@ import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+@Slf4j
 @Component
 public class Mediator {
     Map<? extends Class<?>, RequestHandler<?, ?>> requestHandlerMap;
 
     public Mediator(List<RequestHandler<?, ?>> requestHandlers) {
         requestHandlerMap = requestHandlers.stream().collect(Collectors.toMap(RequestHandler::getRequestType, Function.identity()));
-
+        log.info("Mediator initialized with {} registered handlers", requestHandlerMap.size());
     }
 
     public <R, T extends Request<R>> R dispatch(T request) {
         RequestHandler<T, R> handler = (RequestHandler<T, R>) requestHandlerMap.get(request.getClass());
 
         if (handler == null) {
+            log.error("No handler found for request type: {}", request.getClass().getSimpleName());
             throw new RuntimeException("No handler found for request type: " + request.getClass());
         }
 
+        log.debug("Dispatching sync request: {}", request.getClass().getSimpleName());
         return handler.handle(request);
-    };
+    }
 
     @Async
     public <R, T extends Request<R>> void dispatchAsync (T request) {
+        log.info("Dispatching async request in background: {}", request.getClass().getSimpleName());
         this.dispatch(request);
     }
 }

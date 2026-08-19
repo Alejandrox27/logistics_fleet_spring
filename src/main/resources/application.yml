@@ -13,3 +13,11 @@ spring:
     url: jdbc:postgresql://localhost:5432/logistics_fleet_db
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:your_password_here}
+
+logging:
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss.SSS}){faint} %clr(%5p) %clr(${PID:- }){magenta} %clr(---){faint} %clr([%15.15t]){faint} %clr(%-40.40logger{39}){cyan} %clr(:){faint} %m%n"
+  level:
+    org.didiermej.logistic_fleet: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: INFO
