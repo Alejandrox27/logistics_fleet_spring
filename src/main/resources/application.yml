@@ -23,3 +23,7 @@ logging:
     org.didiermej.logistic_fleet: DEBUG
     org.springframework.web: INFO
     org.hibernate.SQL: INFO
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
