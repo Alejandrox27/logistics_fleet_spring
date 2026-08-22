@@ -10,7 +10,11 @@ import org.didiermej.logistic_fleet.vehicles.infrastructure.database.mapper.Vehi
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.repository.VehicleSpringDataRepository;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -29,6 +33,7 @@ public class VehicleRepositoryImpl implements VehicleRepository {
         return vehicleEntityMapper.mapToVehicle(savedVehicle);
     }
 
+    @Transactional(readOnly = true)
     @Cacheable(value = "vehicles", key = "#id", unless = "#result == null || !#result.isPresent()")
     @Override
     public Optional<Vehicle> findById(Integer id) {
@@ -37,10 +42,14 @@ public class VehicleRepositoryImpl implements VehicleRepository {
         return Optional.of(vehicleEntityMapper.mapToVehicle(vehicleJpaEntity));
     }
 
-    @Cacheable(value = "vehicles", key = "'all'")
+    @Transactional(readOnly = true)
+    @Cacheable(value = "vehicles", key = "'page-' + #page + '-size-' + #size + '-sort-' + #sortBy")
     @Override
-    public List<Vehicle> findAll() {
-        List<VehicleJpaEntity> vehicleJpaEntityList = vehicleSpringDataRepository.findAll();
+    public List<Vehicle> findAll(int page, int size, String sortBy) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
+
+        List<VehicleJpaEntity> vehicleJpaEntityList = vehicleSpringDataRepository.findAll(pageable).getContent();
+
         return vehicleJpaEntityList.stream().map(vehicleEntityMapper::mapToVehicle).toList();
     }
 
@@ -50,6 +59,7 @@ public class VehicleRepositoryImpl implements VehicleRepository {
         vehicleSpringDataRepository.deleteById(id);
     }
 
+    @Transactional(readOnly = true)
     @Cacheable(value = "vehicles", key = "#numberPlate", unless = "#result == null || !#result.isPresent()")
     @Override
     public Optional<Vehicle> findByNumberPlate(String numberPlate) {

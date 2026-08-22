@@ -26,8 +26,8 @@ public class RouteController implements RouteApi{
     private final RouteMapper routeMapper;
 
     @Override
-    public ResponseEntity<List<RouteDto>> getAllRoutes() {
-        GetAllRoutesResponse response = mediator.dispatch(new GetAllRoutesRequest());
+    public ResponseEntity<List<RouteDto>> getAllRoutes(int page, int size, String sortBy) {
+        GetAllRoutesResponse response = mediator.dispatch(new GetAllRoutesRequest(page, size, sortBy));
 
         List<RouteDto> routeDtoList = response.getRoutes()
                 .stream()

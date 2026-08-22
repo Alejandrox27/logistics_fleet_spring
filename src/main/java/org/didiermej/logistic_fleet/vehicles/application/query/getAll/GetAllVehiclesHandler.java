@@ -16,7 +16,11 @@ public class GetAllVehiclesHandler implements RequestHandler<GetAllVehiclesReque
 
     @Override
     public GetAllVehiclesResponse handle(GetAllVehiclesRequest request) {
-        List<Vehicle> vehicleList = vehicleRepository.findAll();
+        List<Vehicle> vehicleList = vehicleRepository.findAll(
+                request.getPage(),
+                request.getSize(),
+                request.getSortBy()
+        );
 
         return GetAllVehiclesResponse.builder()
                 .vehicles(vehicleList)

@@ -8,7 +8,7 @@ import java.util.Optional;
 public interface DriverRepository {
     Driver save(Driver driver);
     Optional<Driver> findById(Integer id);
-    List<Driver> findAll();
+    List<Driver> findAll(int page, int size, String sortBy);
     void deleteById(Integer id);
     boolean existsByNumIdentification(Integer numIdentification);
 }

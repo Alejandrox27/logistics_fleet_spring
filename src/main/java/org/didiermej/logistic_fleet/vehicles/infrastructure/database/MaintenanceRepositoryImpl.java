@@ -1,6 +1,5 @@
 package org.didiermej.logistic_fleet.vehicles.infrastructure.database;
 
-import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.vehicles.domain.entity.Maintenance;
 import org.didiermej.logistic_fleet.vehicles.domain.entity.MonthlyMaintenanceCost;
@@ -15,6 +14,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -27,6 +27,7 @@ public class MaintenanceRepositoryImpl implements MaintenanceRepository {
     private final MaintenanceEntityMapper maintenanceEntityMapper;
     private final MonthlyMaintenanceCostEntityMapper monthlyMaintenanceCostEntityMapper;
 
+    @Transactional(readOnly = true)
     @Cacheable(value = "maintenances", key = "#vehicleId")
     @Override
     public List<Maintenance> findByVehicleId(Integer vehicleId) {
@@ -34,6 +35,7 @@ public class MaintenanceRepositoryImpl implements MaintenanceRepository {
         return maintenanceJpaEntityList.stream().map(maintenanceEntityMapper::mapToMaintenance).toList();
     }
 
+    @Transactional(readOnly = true)
     @Cacheable(value = "maintenance-by-id", key = "#maintenanceId", unless = "#result == null || !#result.isPresent()")
     @Override
     public Optional<Maintenance> findById(Integer maintenanceId) {
@@ -70,6 +72,7 @@ public class MaintenanceRepositoryImpl implements MaintenanceRepository {
         maintenanceSpringDataRepository.deleteById(idMaintenance);
     }
 
+    @Transactional(readOnly = true)
     @Cacheable(value = "monthly-maintenance-cost", key = "'all'")
     @Override
     public List<MonthlyMaintenanceCost> getMonthlyMaintenanceCost() {

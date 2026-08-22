@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface RouteRepository {
     Route update(Route route);
-    List<Route> findAll();
+    List<Route> findAll(int page, int size, String sortBy);
     Optional<Route> findById(Integer id);
     void deleteById (Integer id);
 

@@ -9,7 +9,11 @@ import org.didiermej.logistic_fleet.drivers.infrastructure.database.repository.D
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.Optional;
@@ -31,6 +35,7 @@ public class DriverRepositoryImpl implements DriverRepository {
         return driverEntityMapper.mapToDriver(driverSaved);
     }
 
+    @Transactional(readOnly = true)
     @Cacheable(value = "drivers", key = "#id")
     @Override
     public Optional<Driver> findById(Integer id) {
@@ -40,12 +45,15 @@ public class DriverRepositoryImpl implements DriverRepository {
 
     }
 
-    @Cacheable(value = "drivers", key = "'all'")
+    @Transactional(readOnly = true)
+    @Cacheable(value = "drivers", key = "'page-' + #page + '-size-' + #size + '-sort-' + #sortBy")
     @Override
-    public List<Driver> findAll() {
-        List<DriverJpaEntity> driverJpaEntities = driverSpringDataRepository.findAll();
+    public List<Driver> findAll(int page, int size, String sortBy) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
 
-        return driverJpaEntities.stream()
+        return driverSpringDataRepository.findAll(pageable)
+                .getContent()
+                .stream()
                 .map(driverEntityMapper::mapToDriver)
                 .toList();
 

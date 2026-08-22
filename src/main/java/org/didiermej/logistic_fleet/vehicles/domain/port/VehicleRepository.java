@@ -9,7 +9,7 @@ import java.util.Optional;
 public interface VehicleRepository {
     Vehicle save(Vehicle vehicle);
     Optional<Vehicle> findById(Integer id);
-    List<Vehicle> findAll();
+    List<Vehicle> findAll(int page, int size, String sortBy);
     void deleteById(Integer id);
     Optional<Vehicle> findByNumberPlate(String numberPlate);
     Vehicle changeStatus (Integer vehicleId, VehicleStatus status);

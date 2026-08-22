@@ -22,7 +22,16 @@ public interface VehicleApi {
     @Operation(summary = "Get all vehicles", description = "Retrieves a cached list of all fleet vehicles.")
     @ApiResponse(responseCode = "200", description = "List of vehicles retrieved successfully")
     @GetMapping
-    ResponseEntity<List<VehicleDto>> getAllVehicles();
+    ResponseEntity<List<VehicleDto>> getAllVehicles(
+            @Parameter(description = "Page number (0-based)", example = "0")
+            @RequestParam(defaultValue = "0") int page,
+
+            @Parameter(description = "Number of results per page", example = "10")
+            @RequestParam(defaultValue = "10") int size,
+
+            @Parameter(description = "Field name to sort by", example = "brand")
+            @RequestParam(defaultValue = "brand") String sortBy
+    );
 
     @Operation(summary = "Get vehicle by ID", description = "Retrieves the details of a specific vehicle by its unique ID.")
     @ApiResponses({

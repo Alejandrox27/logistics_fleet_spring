@@ -16,7 +16,11 @@ public class GetAllDriversHandler implements RequestHandler<GetAllDriversRequest
 
     @Override
     public GetAllDriversResponse handle(GetAllDriversRequest request) {
-        List<Driver> drivers = driverRepository.findAll();
+        List<Driver> drivers = driverRepository.findAll(
+                request.getPage(),
+                request.getSize(),
+                request.getSortBy()
+        );
 
         return GetAllDriversResponse.builder()
                 .drivers(drivers)

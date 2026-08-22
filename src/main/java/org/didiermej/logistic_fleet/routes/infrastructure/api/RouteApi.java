@@ -22,7 +22,16 @@ public interface RouteApi {
     @Operation(summary = "Get all routes", description = "Retrieves a cached list of all routes with nested driver and vehicle details.")
     @ApiResponse(responseCode = "200", description = "List of routes retrieved successfully")
     @GetMapping
-    ResponseEntity<List<RouteDto>> getAllRoutes();
+    ResponseEntity<List<RouteDto>> getAllRoutes(
+            @Parameter(description = "Page number (0-based)", example = "0")
+            @RequestParam(defaultValue = "0") int page,
+
+            @Parameter(description = "Number of results per page", example = "10")
+            @RequestParam(defaultValue = "10") int size,
+
+            @Parameter(description = "Field name to sort by", example = "travelDate")
+            @RequestParam(defaultValue = "travelDate") String sortBy
+    );
 
     @Operation(summary = "Get route by ID", description = "Retrieves specific route details including driver and vehicle info by route ID.")
     @ApiResponses({

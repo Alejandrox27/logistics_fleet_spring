@@ -8,6 +8,9 @@ import org.didiermej.logistic_fleet.routes.infrastructure.database.mapper.RouteE
 import org.didiermej.logistic_fleet.routes.infrastructure.database.repository.RouteSpringDataRepository;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -29,17 +32,21 @@ public class RouteRepositoryImpl implements RouteRepository {
         return routeEntityMapper.mapToRoute(updated);
     }
 
-    @Cacheable(value = "routes", key = "'all'")
-    @Transactional
+    @Cacheable(value = "routes", key = "'page-' + #page + '-size-' + #size + '-sort-' + #sortBy")
+    @Transactional(readOnly = true)
     @Override
-    public List<Route> findAll() {
-        return routeSpringDataRepository.findAll().stream()
+    public List<Route> findAll(int page, int size, String sortBy) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
+
+        return routeSpringDataRepository.findAll(pageable)
+                .getContent()
+                .stream()
                 .map(routeEntityMapper::mapToRoute)
                 .toList();
     }
 
     @Cacheable(value = "routes", key = "#id", unless = "#result == null || !#result.isPresent()")
-    @Transactional
+    @Transactional(readOnly = true)
     @Override
     public Optional<Route> findById(Integer id) {
         return routeSpringDataRepository.findById(id)

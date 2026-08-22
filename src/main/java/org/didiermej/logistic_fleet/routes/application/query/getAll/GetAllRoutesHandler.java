@@ -16,7 +16,12 @@ public class GetAllRoutesHandler implements RequestHandler<GetAllRoutesRequest, 
 
     @Override
     public GetAllRoutesResponse handle(GetAllRoutesRequest request) {
-        List<Route> routes = routeRepository.findAll();
+        List<Route> routes = routeRepository.findAll(
+                request.getPage(),
+                request.getSize(),
+                request.getSortBy()
+        );
+
         return GetAllRoutesResponse.builder()
                 .routes(routes)
                 .build();

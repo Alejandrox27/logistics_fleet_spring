@@ -22,10 +22,19 @@ import java.util.List;
 @RequestMapping("/api/v2/drivers")
 public interface DriverApi {
 
-    @Operation(summary = "Get all drivers", description = "Retrieves a cached list of all registered drivers.")
+    @Operation(summary = "Get all drivers", description = "Retrieves a paginated and sorted list of drivers.")
     @ApiResponse(responseCode = "200", description = "List of drivers retrieved successfully")
     @GetMapping
-    ResponseEntity<List<DriverDto>> getAllDrivers();
+    ResponseEntity<List<DriverDto>> getAllDrivers(
+            @Parameter(description = "Page number (0-based)", example = "0")
+            @RequestParam(defaultValue = "0") int page,
+
+            @Parameter(description = "Number of results per page", example = "10")
+            @RequestParam(defaultValue = "10") int size,
+
+            @Parameter(description = "Field name to sort by", example = "lastName")
+            @RequestParam(defaultValue = "lastName") String sortBy
+    );
 
     @Operation(summary = "Get all license categories", description = "Retrieves all available driver license categories.")
     @ApiResponse(responseCode = "200", description = "List of license categories retrieved successfully")
