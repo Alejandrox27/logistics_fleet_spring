@@ -1,6 +1,4 @@
 spring:
-  config:
-    import: "optional:classpath:application-local.yml"
   jpa:
     database: postgresql
     show-sql: false
@@ -8,9 +6,9 @@ spring:
       ddl-auto: none
   datasource:
     driver-class-name: org.postgresql.Driver
-    url: jdbc:postgresql://localhost:5432/logistics_fleet_db
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/logistics_fleet_db}
     username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:your_password_here}
+    password: ${DB_PASSWORD:password123}
   cache:
     type: simple
 
