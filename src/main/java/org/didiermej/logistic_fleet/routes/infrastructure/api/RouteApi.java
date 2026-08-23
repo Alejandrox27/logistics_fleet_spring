@@ -6,13 +6,16 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import org.didiermej.logistic_fleet.routes.domain.enums.RouteStatus;
 import org.didiermej.logistic_fleet.routes.infrastructure.api.dto.request.CompleteRouteDto;
 import org.didiermej.logistic_fleet.routes.infrastructure.api.dto.request.CreateRouteDto;
 import org.didiermej.logistic_fleet.routes.infrastructure.api.dto.request.UpdateRouteDto;
 import org.didiermej.logistic_fleet.routes.infrastructure.api.dto.response.RouteDto;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Tag(name = "Routes", description = "Operations for route planning, creation, updates, and completion")
@@ -23,6 +26,27 @@ public interface RouteApi {
     @ApiResponse(responseCode = "200", description = "List of routes retrieved successfully")
     @GetMapping
     ResponseEntity<List<RouteDto>> getAllRoutes(
+            @Parameter(description = "Origin of the route", example = "Bogota")
+            @RequestParam(required = false) String origin,
+
+            @Parameter(description = "Destination of the route", example = "Cartagena")
+            @RequestParam(required = false) String destination,
+
+            @Parameter(description = "Filter by exact travel date (YYYY-MM-DD)", example = "2026-08-23")
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate travelDate,
+
+            @Parameter(description = "Status of the route", example = "IN_PROGRESS")
+            @RequestParam(required = false) RouteStatus status,
+
+            @Parameter(description = "Start travel date (YYYY-MM-DD)", example = "2026-01-01")
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+
+            @Parameter(description = "End travel date (YYYY-MM-DD)", example = "2026-12-31")
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate,
+
             @Parameter(description = "Page number (0-based)", example = "0")
             @RequestParam(defaultValue = "0") int page,
 

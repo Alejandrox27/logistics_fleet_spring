@@ -2,16 +2,19 @@ package org.didiermej.logistic_fleet.drivers.infrastructure.database;
 
 import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.drivers.domain.entity.Driver;
+import org.didiermej.logistic_fleet.drivers.domain.enums.DriverStatus;
 import org.didiermej.logistic_fleet.drivers.domain.port.DriverRepository;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.entity.DriverJpaEntity;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.mapper.DriverEntityMapper;
 import org.didiermej.logistic_fleet.drivers.infrastructure.database.repository.DriverSpringDataRepository;
+import org.didiermej.logistic_fleet.drivers.infrastructure.database.specification.DriverSpecification;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.cache.annotation.Caching;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,12 +49,22 @@ public class DriverRepositoryImpl implements DriverRepository {
     }
 
     @Transactional(readOnly = true)
-    @Cacheable(value = "drivers", key = "'page-' + #page + '-size-' + #size + '-sort-' + #sortBy")
+    @Cacheable(
+            value = "drivers",
+            key = "'n-' + #name + '-ln-' + #lastName + '-st-' + #status + '-p-' + #page + '-s-' + #size + '-sort-' + #sortBy"
+    )
     @Override
-    public List<Driver> findAll(int page, int size, String sortBy) {
+    public List<Driver> findAll(String name, String lastName, DriverStatus status,
+                                int page, int size, String sortBy) {
+
         Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
 
-        return driverSpringDataRepository.findAll(pageable)
+        Specification<DriverJpaEntity> spec = Specification
+                .where(DriverSpecification.hasName(name))
+                .and(DriverSpecification.hasLastName(lastName))
+                .and(DriverSpecification.hasStatus(status));
+
+        return driverSpringDataRepository.findAll(spec, pageable)
                 .getContent()
                 .stream()
                 .map(driverEntityMapper::mapToDriver)

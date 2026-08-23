@@ -26,6 +26,15 @@ public interface DriverApi {
     @ApiResponse(responseCode = "200", description = "List of drivers retrieved successfully")
     @GetMapping
     ResponseEntity<List<DriverDto>> getAllDrivers(
+            @Parameter(description = "filter by name (default null)" , example = "Juan")
+            @RequestParam(required = false) String name,
+
+            @Parameter(description = "filter by lastname (default null)" , example = "Martinez")
+            @RequestParam(required = false) String lastName,
+
+            @Parameter(description = "filter by status (default null)" , example = "AVAILABLE")
+            @RequestParam(required = false) DriverStatus status,
+
             @Parameter(description = "Page number (0-based)", example = "0")
             @RequestParam(defaultValue = "0") int page,
 

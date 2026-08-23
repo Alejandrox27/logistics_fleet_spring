@@ -8,11 +8,13 @@ import org.didiermej.logistic_fleet.vehicles.domain.port.VehicleRepository;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.entity.VehicleJpaEntity;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.mapper.VehicleEntityMapper;
 import org.didiermej.logistic_fleet.vehicles.infrastructure.database.repository.VehicleSpringDataRepository;
+import org.didiermej.logistic_fleet.vehicles.infrastructure.database.specification.VehicleSpecification;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,12 +45,22 @@ public class VehicleRepositoryImpl implements VehicleRepository {
     }
 
     @Transactional(readOnly = true)
-    @Cacheable(value = "vehicles", key = "'page-' + #page + '-size-' + #size + '-sort-' + #sortBy")
+    @Cacheable(
+            value = "vehicles",
+            key = "'b-' + #brand + '-np-' + #numberPlate + '-m-' + #model + '-st-' + #status + '-p-' + #page + '-s-' + #size + '-sort-' + #sortBy"
+    )
     @Override
-    public List<Vehicle> findAll(int page, int size, String sortBy) {
+    public List<Vehicle> findAll(String brand, String numberPlate, Short model, VehicleStatus status,
+                                 int page, int size, String sortBy) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
 
-        List<VehicleJpaEntity> vehicleJpaEntityList = vehicleSpringDataRepository.findAll(pageable).getContent();
+        Specification<VehicleJpaEntity> spec = Specification
+                .where(VehicleSpecification.hasBrand(brand))
+                .and(VehicleSpecification.hasNumberPlate(numberPlate))
+                .and(VehicleSpecification.hasModel(model))
+                .and(VehicleSpecification.hasStatus(status));
+
+        List<VehicleJpaEntity> vehicleJpaEntityList = vehicleSpringDataRepository.findAll(spec, pageable).getContent();
 
         return vehicleJpaEntityList.stream().map(vehicleEntityMapper::mapToVehicle).toList();
     }

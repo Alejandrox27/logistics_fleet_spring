@@ -8,6 +8,7 @@ import org.didiermej.logistic_fleet.routes.application.query.getAll.GetAllRoutes
 import org.didiermej.logistic_fleet.routes.application.query.getById.GetRouteByIdRequest;
 import org.didiermej.logistic_fleet.routes.application.query.getById.GetRouteByIdResponse;
 import org.didiermej.logistic_fleet.routes.application.command.delete.DeleteRouteRequest;
+import org.didiermej.logistic_fleet.routes.domain.enums.RouteStatus;
 import org.didiermej.logistic_fleet.routes.infrastructure.api.dto.request.CompleteRouteDto;
 import org.didiermej.logistic_fleet.routes.infrastructure.api.dto.request.CreateRouteDto;
 import org.didiermej.logistic_fleet.routes.infrastructure.api.dto.request.UpdateRouteDto;
@@ -17,6 +18,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -26,8 +28,19 @@ public class RouteController implements RouteApi{
     private final RouteMapper routeMapper;
 
     @Override
-    public ResponseEntity<List<RouteDto>> getAllRoutes(int page, int size, String sortBy) {
-        GetAllRoutesResponse response = mediator.dispatch(new GetAllRoutesRequest(page, size, sortBy));
+    public ResponseEntity<List<RouteDto>> getAllRoutes(String origin, String destination, LocalDate travelDate, RouteStatus status,
+            LocalDate startDate, LocalDate endDate, int page, int size, String sortBy) {
+        GetAllRoutesResponse response = mediator.dispatch(new GetAllRoutesRequest(
+                origin,
+                destination,
+                travelDate,
+                status,
+                startDate,
+                endDate,
+                page,
+                size,
+                sortBy
+        ));
 
         List<RouteDto> routeDtoList = response.getRoutes()
                 .stream()

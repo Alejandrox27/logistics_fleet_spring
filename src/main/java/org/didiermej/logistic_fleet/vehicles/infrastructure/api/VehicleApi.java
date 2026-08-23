@@ -23,6 +23,18 @@ public interface VehicleApi {
     @ApiResponse(responseCode = "200", description = "List of vehicles retrieved successfully")
     @GetMapping
     ResponseEntity<List<VehicleDto>> getAllVehicles(
+            @Parameter(description = "Brand for the vehicle", example = "Nissan")
+            @RequestParam(required = false) String brand,
+
+            @Parameter(description = "Number plate of the vehicle", example = "VXZ123")
+            @RequestParam(required = false) String numberPlate,
+
+            @Parameter(description = "Year of fabrication of the vehicle", example = "2016")
+            @RequestParam(required = false) Short model,
+
+            @Parameter(description = "Actual status of the vehicle", example = "AVAILABLE")
+            @RequestParam(required = false) VehicleStatus status,
+
             @Parameter(description = "Page number (0-based)", example = "0")
             @RequestParam(defaultValue = "0") int page,
 

@@ -1,14 +1,16 @@
 package org.didiermej.logistic_fleet.routes.infrastructure.database.repository;
 
 
+import org.didiermej.logistic_fleet.drivers.infrastructure.database.entity.DriverJpaEntity;
 import org.didiermej.logistic_fleet.routes.infrastructure.database.entity.RouteJpaEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.query.Procedure;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 
-public interface RouteSpringDataRepository extends JpaRepository<RouteJpaEntity, Integer> {
+public interface RouteSpringDataRepository extends JpaRepository<RouteJpaEntity, Integer>, JpaSpecificationExecutor<RouteJpaEntity> {
     @Procedure(procedureName = "create_route")
     void createRoute (
             @Param("p_origin") String origin,

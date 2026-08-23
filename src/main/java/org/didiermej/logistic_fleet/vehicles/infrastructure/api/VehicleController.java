@@ -33,8 +33,17 @@ public class VehicleController implements VehicleApi {
     private final VehicleMapper vehicleMapper;
 
     @Override
-    public ResponseEntity<List<VehicleDto>> getAllVehicles(int page, int size, String sortBy) {
-        GetAllVehiclesResponse response = mediator.dispatch(new GetAllVehiclesRequest(page, size, sortBy));
+    public ResponseEntity<List<VehicleDto>> getAllVehicles(String brand, String numberPlate, Short model,
+                                                           VehicleStatus status, int page, int size, String sortBy) {
+        GetAllVehiclesResponse response = mediator.dispatch(new GetAllVehiclesRequest(
+                brand,
+                numberPlate,
+                model,
+                status,
+                page,
+                size,
+                sortBy
+        ));
 
         List<VehicleDto> vehicleDtoList = response.getVehicles()
                 .stream()

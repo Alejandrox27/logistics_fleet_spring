@@ -42,8 +42,10 @@ public class DriverController implements DriverApi {
 
 
     @Override
-    public ResponseEntity<List<DriverDto>> getAllDrivers(int page, int size, String sortBy) {
-        GetAllDriversResponse response = mediator.dispatch(new GetAllDriversRequest(page, size, sortBy));
+    public ResponseEntity<List<DriverDto>> getAllDrivers(String name, String lastName, DriverStatus status,
+                                                         int page, int size, String sortBy) {
+
+        GetAllDriversResponse response = mediator.dispatch(new GetAllDriversRequest(name, lastName, status, page, size, sortBy));
 
         List<DriverDto> driverDtoList = response.getDrivers().stream().map(mapper::mapToDriverDto).toList();
 

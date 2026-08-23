@@ -2,15 +2,18 @@ package org.didiermej.logistic_fleet.routes.infrastructure.database;
 
 import lombok.RequiredArgsConstructor;
 import org.didiermej.logistic_fleet.routes.domain.entity.Route;
+import org.didiermej.logistic_fleet.routes.domain.enums.RouteStatus;
 import org.didiermej.logistic_fleet.routes.domain.port.RouteRepository;
 import org.didiermej.logistic_fleet.routes.infrastructure.database.entity.RouteJpaEntity;
 import org.didiermej.logistic_fleet.routes.infrastructure.database.mapper.RouteEntityMapper;
 import org.didiermej.logistic_fleet.routes.infrastructure.database.repository.RouteSpringDataRepository;
+import org.didiermej.logistic_fleet.routes.infrastructure.database.specification.RouteSpecification;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,13 +35,32 @@ public class RouteRepositoryImpl implements RouteRepository {
         return routeEntityMapper.mapToRoute(updated);
     }
 
-    @Cacheable(value = "routes", key = "'page-' + #page + '-size-' + #size + '-sort-' + #sortBy")
+    @Cacheable(
+            value = "routes",
+            key = "'o-' + #origin + " +
+                    "'-d-' + #destination + " +
+                    "'-td-' + #travelDate + " +
+                    "'-st-' + #status + " +
+                    "'-sd-' + #startDate + " +
+                    "'-ed-' + #endDate + " +
+                    "'-p-' + #page + " +
+                    "'-s-' + #size + " +
+                    "'-sort-' + #sortBy"
+    )
     @Transactional(readOnly = true)
     @Override
-    public List<Route> findAll(int page, int size, String sortBy) {
+    public List<Route> findAll(String origin, String destination, LocalDate travelDate, RouteStatus status,
+                               LocalDate startDate, LocalDate endDate, int page, int size, String sortBy) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(sortBy));
 
-        return routeSpringDataRepository.findAll(pageable)
+        Specification<RouteJpaEntity> spec = Specification
+                .where(RouteSpecification.hasOrigin(origin))
+                .and(RouteSpecification.hasDestination(destination))
+                .and(RouteSpecification.hasStatus(status))
+                .and(RouteSpecification.hasTravelDate(travelDate))
+                .and(RouteSpecification.travelDateBetween(startDate, endDate));
+
+        return routeSpringDataRepository.findAll(spec, pageable)
                 .getContent()
                 .stream()
                 .map(routeEntityMapper::mapToRoute)
